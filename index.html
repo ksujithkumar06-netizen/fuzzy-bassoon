@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My To-Do List</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="app-header">
+        <div class="header-content">
+          <p class="eyebrow">Daily Planner</p>
+          <h1>My To-Do List</h1>
+          <p class="subtitle">Organize your day and get things done.</p>
+        </div>
+      </header>
+
+      <main class="todo-app">
+        <section class="card task-form-card" aria-label="Add new task form">
+          <form id="taskForm" class="task-form">
+            <label class="sr-only" for="taskInput">Enter a new task</label>
+            <div class="input-row">
+              <input
+                id="taskInput"
+                type="text"
+                placeholder="Enter a new task..."
+                maxlength="180"
+                autocomplete="off"
+              />
+              <button id="addTaskBtn" type="submit" class="primary-btn">Add Task</button>
+            </div>
+          </form>
+        </section>
+
+        <div class="board-grid">
+          <section class="card panel pending-panel" aria-labelledby="pendingTasksHeading">
+            <div class="section-header">
+              <h2 id="pendingTasksHeading">Pending Tasks</h2>
+              <span id="pendingCount" class="count-badge" aria-live="polite">0 pending</span>
+            </div>
+            <div id="pendingTasks" class="task-list" aria-live="polite"></div>
+          </section>
+
+          <section class="card panel completed-panel" aria-labelledby="completedTasksHeading">
+            <div class="section-header">
+              <h2 id="completedTasksHeading">Completed Tasks</h2>
+              <span id="completedCount" class="count-badge completed-badge" aria-live="polite">0 completed</span>
+            </div>
+            <div id="completedTasks" class="task-list" aria-live="polite"></div>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
